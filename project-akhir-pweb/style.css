@@ -1,0 +1,660 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Montserrat", sans-serif;
+}
+
+body {
+  background-color: #faf7f2;
+}
+
+/* ============ BACKGROUND-COLOR ============ */
+.container {
+  display: flex;
+  gap: 4em;
+}
+
+.sidebar,
+.logo,
+.option-drink,
+.option {
+  background-color: #4a2e1e;
+  color: #faf7f2;
+}
+
+.label {
+  opacity: 70%;
+}
+
+.sidebar {
+  width: 20%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 40px;
+  position: fixed; /* Fixed Sidebar (stay in place on scroll) */
+}
+
+/* ============ LOGO ============ */
+.logo {
+  width: 90px;
+  height: auto;
+  margin-bottom: 3em;
+}
+
+/* ============ ORDER DRINK ============ */
+.option-drink {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.option-drink .option {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  padding: 16px 10px;
+  border-radius: 10px;
+  gap: 20px;
+}
+
+.option-drink .option:hover {
+  background-color: #c9a876;
+  color: #000;
+}
+
+.option img {
+  width: 28px;
+}
+
+
+
+/* =============================== MAIN CONTENT */
+
+.main-side {
+  margin-left: 25%;
+}
+
+.title-side {
+  margin: 26px auto;
+}
+
+.card-side {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  gap: 20px;
+}
+
+
+/* -----------------MAIN CONTENT FORM ADMIN */
+/* Pastikan form login juga memiliki layout flex agar konten di dalamnya bisa diatur */
+form.login-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 700px;
+}
+
+/* =============================== CARD */
+.card {
+  background-color: #ffffff;
+  width: 340px;
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+/* Styling Gambar Card */
+.card-image {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+/* Styling Konten dalam Card */
+.card-content {
+  margin-top: 20px;
+  padding: 0 4px;
+}
+
+.card-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1c1c1c;
+  margin-bottom: 12px;
+}
+
+.card-desc {
+  font-size: 14px;
+  color: #000;
+  line-height: 1.5;
+  margin-bottom: 24px;
+}
+
+/* Styling Footer (Harga dan Tombol Tambah) */
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-price {
+  font-size: 20px;
+  font-weight: 700;
+  color: #000000;
+}
+
+/* Styling Tombol Tambah (+) */
+.add-button {
+  background-color: #4a2e1e;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.add-button:hover {
+  background-color: #c9a876;
+}
+
+.add-button:active {
+  transform: scale(0.95);
+}
+
+/* ================================================== POP-UP  */
+
+/* --- Styling Pop-up (Toast Notification) Baru --- */
+.toast {
+  visibility: hidden;
+  /* Memposisikan di tengah atas */
+  position: fixed;
+  top: -50px; /* Mulai dari luar layar atas untuk efek animasi */
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+
+  /* Desain Kotak Pop-up */
+  background-color: #ffffff;
+  padding: 12px 24px 12px 16px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+
+  /* Layout untuk ikon dan teks */
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  /* Efek transisi muncul dari atas */
+  opacity: 0;
+  transition:
+    top 0.1s ease,
+    opacity 0.1s ease,
+    visibility 0.1s;
+}
+
+/* Saat pop-up muncul */
+.toast.show {
+  visibility: visible;
+  opacity: 1;
+  top: 30px; /* Jarak dari atas layar */
+}
+
+/* Desain Lingkaran Cokelat untuk Ikon */
+.toast-icon {
+  width: 36px;
+  height: 36px;
+  background-color: #c9a876; /* Warna cokelat sesuai gambar */
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Ukuran Ikon Centang */
+.toast-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Desain Teks Pop-up */
+.toast-text {
+  color: #000000;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* =================== DAFTAR PESANAN (CART PAGE) =================== */
+.cart-list-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 120px; /* Jarak untuk floating bar */
+  width: 100%;
+}
+
+/* Card Horizontal */
+.cart-item-card {
+  display: flex;
+  align-items: center;
+  background-color: #fff;
+  border-radius: 16px;
+  padding: 12px 24px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  justify-content: space-between;
+}
+
+.cart-item-card img {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.cart-item-info {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  flex: 1;
+  margin: 0 24px;
+}
+
+.cart-item-info h3 {
+  font-size: 24px;
+  color: #1c1c1c;
+}
+.cart-item-info span {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.cart-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.btn-qty {
+  background-color: #4a2e1e;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* Floating Bar */
+.floating-bar {
+  position: fixed;
+  bottom: 40px;
+  left: 40%;
+  transform: translateX(-30%);
+  background-color: #c9a876;
+  padding: 16px 32px;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  z-index: 100;
+}
+
+.total-info {
+  font-size: 20px;
+  font-weight: 700;
+  color: #4a2e1e;
+}
+.btn-pay {
+  background-color: #4a2e1e;
+  color: #fff;
+  border: none;
+  padding: 10px 32px;
+  border-radius: 20px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  margin-top: 150px;
+  color: #4a2e1e;
+}
+.empty-state h1 {
+  font-size: 48px;
+  margin-bottom: 10px;
+}
+.empty-state p {
+  font-size: 20px;
+  color: #706053;
+}
+
+/* Success Screen Fullpage */
+.success-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #faf7f2;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.success-content h1 {
+  font-size: 48px;
+  color: #4a2e1e;
+  margin-bottom: 16px;
+}
+.success-content p {
+  font-size: 24px;
+  color: #706053;
+}
+.barista-img {
+  position: absolute;
+  bottom: 0;
+  right: 10%;
+  height: 300px;
+}
+
+/* =================== LOGIN PAGE =================== */
+.login-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh; /* Agar berada pas di tengah layar secara vertikal */
+  width: 80%;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 700px; /* Lebar maksimal form */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.login-logo {
+  width: 60px;
+  margin-bottom: 16px;
+}
+
+.login-title {
+  font-size: 32px;
+  color: #4a2e1e;
+  margin-bottom: 40px;
+  font-weight: 700;
+}
+
+.input-group {
+  width: 100%;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.input-group label {
+  font-size: 20px;
+  color: #1c1c1c;
+  margin-bottom: 12px;
+}
+
+.login-input {
+  width: 100%;
+  padding: 16px 20px;
+  font-size: 18px;
+  border: 1px solid #1c1c1c;
+  border-radius: 12px;
+  background-color: transparent;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.login-input:focus {
+  border-color: #c9a876;
+}
+
+.btn-login {
+  width: 100%;
+  padding: 18px;
+  background-color: #3b2313; /* Warna cokelat yang lebih gelap sesuai desain */
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: bold;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  margin-top: 16px;
+  transition: background-color 0.2s;
+}
+
+.btn-login:hover {
+  background-color: #4a2e1e;
+}
+
+/* =================== ERROR TOAST =================== */
+/* Modifikasi warna icon untuk pop-up error */
+.error-toast {
+  padding: 12px 32px 12px 16px; /* Padding sedikit lebih lebar */
+  border-radius: 16px;
+}
+
+.error-icon {
+  background-color: #ff6b5b; /* Warna merah coral sesuai gambar */
+  width: 44px;
+  height: 44px;
+}
+
+/* =================== ADMIN DASHBOARD =================== */
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 40px 0;
+  width: 66em;
+}
+
+.admin-title {
+  font-size: 36px;
+  color: #4a2e1e;
+}
+
+.btn-outline {
+  background-color: transparent;
+  border: 2px solid #4a2e1e;
+  color: #4a2e1e;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-outline:hover {
+  background-color: #4a2e1e;
+  color: #fff;
+}
+
+/* Tabel Styling */
+.admin-table {
+  width: 66em;
+  border-collapse: collapse;
+  background-color: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.admin-table thead {
+  background-color: #4a2e1e;
+  color: #fff;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 16px 24px;
+  text-align: left;
+  font-size: 16px;
+}
+
+.admin-table tbody tr {
+  border: 1px solid #4a2e1e;
+}
+
+.admin-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+/* Styling pembungkus aksi */
+.action-icons {
+    display: flex;
+    gap: 12px; /* Jarak antar icon */
+}
+
+/* Menghilangkan gaya bawaan tombol */
+.btn-action {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.2s; 
+}
+
+/* Mengatur ukuran gambar icon PNG */
+.btn-action img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+}
+
+/* Efek saat kursor diarahkan ke tombol */
+.btn-action:hover {
+    transform: scale(1.1);
+}
+
+/* =================== MODAL OVERLAY (POP-UP FORM) =================== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 3000;
+
+  /* Disembunyikan secara default */
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s ease;
+}
+
+.modal-overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-box {
+  background-color: #fff;
+  padding: 40px;
+  border-radius: 20px;
+  width: 500px;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.modal-box h2 {
+  text-align: center;
+  color: #4a2e1e;
+  margin-bottom: 24px;
+}
+
+.close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: #1c1c1c;
+}
+
+.modal-row {
+  display: flex;
+  gap: 20px;
+}
+
+/* =================== SOLD OUT STATE =================== */
+/* 1. Persiapan wadah gambar */
+.image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 190px;
+}
+
+.image-wrapper .card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+/* 2. Desain teks dan lapisan abu-abu (Default: Tersembunyi) */
+.overlay-text {
+    display: none; /* Sembunyikan jika stok masih ada */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(200, 200, 200, 0.6); /* Lapisan abu-abu transparan */
+    color: #1c1c1c; /* Teks hitam gelap */
+    font-size: 36px;
+    font-weight: 800;
+    justify-content: center;
+    align-items: center;
+    border-radius: 16px; /* Samakan dengan border-radius gambar */
+}
+
+/* 3. Munculkan teks dan lapisan JIKA card berstatus sold-out */
+.card.sold-out .overlay-text {
+    display: flex;
+}
+
+/* 4. Sembunyikan tombol tambah JIKA card berstatus sold-out */
+.card.sold-out .add-button {
+    display: none;
+}
+
+/* 5. (Opsional) Buat teks judul dan harga agak pudar agar kesan "habis" makin kuat */
+.card.sold-out .card-title,
+.card.sold-out .card-desc,
+.card.sold-out .card-price {
+    opacity: 0.5;
+}
